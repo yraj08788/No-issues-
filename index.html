@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NISM Currency Derivatives | Chapters 1–5</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#65718a;--line:#e2e7f0;--blue:#2457d6;--blue2:#eaf0ff;--green:#137a52;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#14254b,#2457d6);color:white;padding:28px max(20px,calc((100% - 1120px)/2))}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#dce6ff}
+.wrap{max-width:1120px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:260px 1fr;gap:18px}
+aside,.panel,.question,.stat{background:var(--card);border:1px solid var(--line);border-radius:14px}
+aside{padding:14px;height:max-content;position:sticky;top:12px}aside h3{margin:4px 8px 10px}
+nav button{width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:9px;color:var(--ink);cursor:pointer;font-weight:600}
+nav button.active,nav button:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{padding:12px 14px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:20px;margin-bottom:14px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+h2{margin:4px 0 8px;font-size:25px}h3{margin:18px 0 8px}p{margin:8px 0}.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.topic{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:13px}
+.formula{font-family:ui-monospace,Consolas,monospace;background:#101b32;color:#eff4ff;padding:12px;border-radius:9px;overflow-wrap:anywhere;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button.primary,button.secondary{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}button.primary{background:var(--blue);color:white}button.secondary{background:var(--blue2);color:var(--blue)}
+.question{padding:16px;margin:12px 0}.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;font-weight:700}.options{display:grid;gap:8px;margin:12px 0}.opt{display:block;border:1px solid var(--line);border-radius:9px;padding:10px;cursor:pointer}.opt input{margin-right:8px}.opt:has(input:checked){border-color:var(--blue);background:var(--blue2)}
+.feedback{padding:10px;border-radius:8px;margin-top:10px}.correct{background:#e8f7ef;color:var(--green)}.wrong{background:#fff0ee;color:var(--red)}
+.hidden{display:none}.pill{display:inline-block;background:#edf1f8;color:#526079;border-radius:20px;padding:3px 9px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f3f6fb}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}aside{position:static}.topstats{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>NISM Currency Derivatives</h1><p>Chapters 1–5 · Revision notes · Practice MCQs · Formula review · Mock test</p></header>
+<div class="wrap">
+<aside><h3>Study menu</h3><nav id="nav"></nav><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><div class="muted" style="font-size:12px;padding:0 8px">Your progress is saved in this browser.</div></aside>
+<main>
+<div class="topstats"><div class="stat"><b id="done">0/50</b><span>Questions answered</span></div><div class="stat"><b id="score">0%</b><span>Accuracy</span></div><div class="stat"><b id="tests">0</b><span>Tests attempted</span></div></div>
+<section id="content" class="panel"></section>
+</main></div><footer>Independent study aid. Always verify syllabus, contract specifications and exam rules against the latest official NISM workbook.</footer>
+<script>
+const chapters=[
+{title:"Introduction to Currency Markets",summary:"Understand the foreign-exchange market, currency quotations and the factors that move exchange rates.",topics:[
+["Foreign exchange market","The forex market is where one currency is exchanged for another. It supports international trade, investment, remittances and risk management."],
+["Currency pair","A quote such as USD/INR 83.20 means one US dollar is worth ₹83.20. USD is the base currency; INR is the quote/counter currency."],
+["Bid, ask and spread","Bid is the price at which a dealer buys the base currency; ask is the price at which the dealer sells it. Ask is normally higher. Spread = Ask − Bid."],
+["Direct and indirect quote","A direct quote expresses home currency per one unit of foreign currency (for India, ₹ per USD). An indirect quote expresses foreign currency per one unit of home currency."],
+["Spot, forward and cross rate","Spot is for near-term delivery under market convention. A forward fixes an exchange rate today for a future date. A cross rate is calculated between two currencies using a third currency."],
+["Exchange-rate drivers","Interest rates, inflation, growth, trade flows, capital flows, central-bank actions and political/economic expectations can influence currencies."]],formula:["Spread = Ask − Bid","Cross rate: derive through a common currency; keep base/quote directions consistent."]},
+{title:"Foreign Exchange Derivatives",summary:"Learn why currency derivatives exist, who uses them and how major derivative contracts differ.",topics:[
+["Derivative","A contract whose value is derived from an underlying asset or reference rate, such as an exchange rate."],
+["Hedging","Using a derivative to reduce the risk of an adverse currency movement. An importer with a future USD payment is exposed to a rise in USD/INR."],
+["Speculation and arbitrage","Speculation takes a market view to seek profit and accepts risk. Arbitrage seeks to benefit from price inconsistencies, subject to costs and execution."],
+["Forward","A customised OTC agreement to exchange currencies at a future date at a rate agreed today. It carries counterparty risk."],
+["Currency futures","Standardised exchange-traded contracts with specified lot size, expiry and settlement rules. Margins and daily mark-to-market are used."],
+["Options and swaps","An option gives the buyer a right, not an obligation, against a premium. A currency swap involves exchange of cash flows/principal in different currencies under agreed terms."],
+["Participants","Banks, importers, exporters, investors, corporates, brokers, market makers, speculators and arbitrageurs participate for different purposes."]],formula:["Hedge direction: future USD payable → buy USD exposure; future USD receivable → sell USD exposure."]},
+{title:"Exchange-Traded Currency Futures",summary:"Focus on contract mechanics, futures positions, settlement, margins and pricing.",topics:[
+["Standardisation","Exchange specifies contract size, quotation, tick size, expiry, trading hours and settlement method. Check current exchange specifications."],
+["Long and short","A long futures position benefits when the futures price rises. A short futures position benefits when the futures price falls."],
+["Profit and loss","Long P&L = (Exit price − Entry price) × contract units. Short P&L = (Entry price − Exit price) × contract units."],
+["Margins and MTM","Initial margin is collected to open a position; other applicable margins may also apply. Mark-to-market adjusts gains/losses as prescribed by the exchange/clearing corporation."],
+["Basis","Basis is commonly defined as spot price minus futures price. Be clear about the convention used in a question."],
+["Interest-rate parity","For a simple annualised approximation, futures/forward price reflects spot and the relative interest rates of the two currencies."],
+["Hedging example","An importer expecting to pay USD may buy USD/INR futures to offset the risk of USD/INR rising. Hedge effectiveness can be imperfect."]],formula:["Long P&L = (Exit − Entry) × units","Short P&L = (Entry − Exit) × units","Simple IRP: F = S × (1 + rINR × t) / (1 + rUSD × t)","Tick value = Tick size × contract units"]},
+{title:"Exchange-Traded Currency Options",summary:"Master call/put rights, option moneyness, premium, payoff, breakeven and Greeks.",topics:[
+["Call and put","A call buyer has the right to buy the underlying at the strike. A put buyer has the right to sell the underlying at the strike."],
+["Buyer and seller","Option buyer pays premium and has a right. Option seller receives premium and takes the corresponding obligation if assigned/exercised under contract rules."],
+["Moneyness","For calls: ITM when spot > strike, ATM when approximately equal, OTM when spot < strike. For puts, the relationship is reversed."],
+["Premium","Option premium consists of intrinsic value (if any) plus time value. Premium is influenced by spot, strike, time, volatility, rates and other contract factors."],
+["Greeks","Delta measures sensitivity to underlying price; Gamma sensitivity of delta; Theta time decay; Vega sensitivity to volatility; Rho sensitivity to interest rates."],
+["Payoff and breakeven","At expiry, call buyer payoff = max(Spot − Strike, 0); put buyer payoff = max(Strike − Spot, 0). Subtract premium to get buyer net profit."],
+["Exercise style","European options are exercisable only at expiry; American options can be exercised any time up to expiry, subject to contract terms."]],formula:["Long call BEP = Strike + Premium","Long put BEP = Strike − Premium","Call buyer net profit = max(S − K, 0) − premium","Put buyer net profit = max(K − S, 0) − premium"]},
+{title:"Strategies Using Currency Derivatives",summary:"Combine futures and options to hedge or express a market view with defined or structured risk.",topics:[
+["Bull call spread","Buy a lower-strike call and sell a higher-strike call with the same expiry. It is a bullish, net-debit strategy with limited risk and limited reward."],
+["Bull put spread","Sell a higher-strike put and buy a lower-strike put with the same expiry. It is a bullish, net-credit strategy with limited risk and limited reward."],
+["Bear spreads","Bear call spread: sell lower-strike call and buy higher-strike call. Bear put spread: buy higher-strike put and sell lower-strike put."],
+["Long straddle","Buy a call and a put with the same strike and expiry. It benefits from a sufficiently large move in either direction; combined premium is the maximum loss."],
+["Long strangle","Buy an OTM call and an OTM put with the same expiry but different strikes. It generally costs less than a comparable long straddle but needs a larger move."],
+["Short volatility strategies","Short straddle/strangle receive premiums and benefit if the underlying stays in a range, but can have substantial or theoretically unlimited risk on a sharp move."],
+["Hedge selection","Match the derivative direction to the exposure, consider contract size and expiry, and understand basis, liquidity, margin and residual risk."]],formula:["Bull call: Max loss = net debit; max profit = (Khigh − Klow) − net debit; BEP = Klow + net debit","Bull put: Max profit = net credit; max loss = (Khigh − Klow) − net credit; BEP = Khigh − net credit"]}
+];
+const qs=[
+[
+["In USD/INR 83.20, what does 83.20 represent?","Rupees for one US dollar","US dollars for one rupee","The bid-ask spread","The interest rate",0,"USD is the base currency and INR is the quote currency; the quote gives rupees per US dollar."],
+["In a two-way quote, the bid is the price at which the dealer:","Sells the base currency","Buys the base currency","Buys the quote currency only","Charges a premium",1,"The bid is the dealer's buying price for the base currency."],
+["If bid is 83.10 and ask is 83.14, the spread is:","0.04","0.24","166.24","0.01",0,"Spread = ask − bid = 83.14 − 83.10 = 0.04."],
+["An Indian direct USD/INR quote is generally expressed as:","USD per INR","INR per USD","EUR per USD","INR per EUR only",1,"A direct quote for India commonly expresses domestic currency per unit of foreign currency."],
+["A cross rate is a rate between:","Two currencies derived using a common third currency","A currency and a share","Spot and inflation","Two interest rates",0,"Cross rates are calculated from two exchange rates sharing a common currency."],
+["A forward contract is generally:","Standardised and exchange traded","Customised and OTC","An equity share","Always risk-free",1,"Forwards are typically OTC and customised, so counterparty risk is relevant."],
+["If USD appreciates against INR, USD/INR will generally:","Fall","Rise","Remain zero","Become a percentage",1,"One USD buys more rupees, so the INR-per-USD quote rises."],
+["Which can influence exchange rates?","Interest rates","Inflation","Capital flows","All of these",3,"All listed factors can affect currency demand and supply."],
+["The ask price is normally:","Below the bid","Equal to zero","Above the bid","Unrelated to the bid",2,"The ask is the dealer's selling price and is normally higher than the bid."],
+["Spot FX refers to:","Exchange for near-term delivery under market convention","A ten-year bond","An option premium","A futures margin",0,"Spot transactions settle according to the market's standard spot convention."]
+],
+[
+["A derivative gets its value from:","An underlying asset or reference","Only company profit","A fixed tax rate","A bank branch",0,"A derivative's value is linked to an underlying such as an exchange rate."],
+["An importer who must pay USD later fears USD/INR will:","Fall","Rise","Stay fixed","Disappear",1,"A higher USD/INR means more rupees are needed to buy the same dollars."],
+["A customised OTC currency contract is commonly a:","Forward","Exchange-traded future","Listed share","Index fund",0,"Forwards are commonly customised OTC contracts."],
+["A futures contract is generally:","Standardised and exchange traded","Always customised OTC","A deposit","A physical currency note",0,"Exchange-traded futures have standardised contract specifications."],
+["An option buyer has:","An obligation only","A right, not an obligation","No premium payment","No market exposure",1,"The buyer pays premium for a right; the seller takes the obligation."],
+["A speculator primarily seeks to:","Eliminate all risk","Profit from a market view","Set exchange rules","Guarantee a hedge",1,"Speculators accept market risk in pursuit of profit."],
+["Arbitrage attempts to benefit from:","Price inconsistencies","Only rising prices","Only falling interest rates","A guaranteed dividend",0,"Arbitrage seeks to exploit price differences, considering costs and execution risk."],
+["A currency swap may involve:","Exchanging cash flows in different currencies","Buying only shares","A spot quote only","Cancelling all currency risk automatically",0,"Currency swaps involve agreed exchanges of principal and/or interest cash flows."],
+["Who may hedge currency exposure?","Importer","Exporter","Multinational company","All of these",3,"All can have foreign-currency exposures."],
+["Compared with exchange-traded futures, OTC forwards generally have greater:","Standardisation","Counterparty exposure","Exchange transparency","Uniform contract size",1,"OTC forwards are bilateral, so counterparty credit risk is important."]
+],
+[
+["A long currency futures position generally benefits when futures price:","Rises","Falls","Does not trade","Expires immediately",0,"Long P&L is positive when exit price exceeds entry price."],
+["A short futures position is entered when a trader expects the price to:","Rise","Fall","Stay above zero only","Double",1,"A short position gains when the futures price declines."],
+["Long futures P&L equals:","(Entry − Exit) × units","(Exit − Entry) × units","Premium × strike","Spot ÷ time",1,"For a long, profit/loss is price change multiplied by contract units."],
+["A trader buys 1,000 units at 83.00 and sells at 83.20. P&L is:","₹200 profit","₹200 loss","₹20 profit","₹2,000 loss",0,"(83.20 − 83.00) × 1,000 = ₹200 profit."],
+["Initial margin is primarily collected to:","Guarantee profit","Cover potential exposure from positions","Pay dividends","Fix spot rate",1,"Margins help manage potential losses and clearing risk."],
+["Mark-to-market means:","Daily adjustment of gains/losses as prescribed","A one-time joining fee","Changing contract size","Cancelling expiry",0,"MTM reflects changes in contract value through the clearing process."],
+["Using the convention basis = spot − futures, basis is:","Spot minus futures","Futures minus spot","Premium minus strike","Bid plus ask",0,"Always check the basis convention stated in the question."],
+["Under simple IRP, F is:","S × (1 + rINR×t)/(1 + rUSD×t)","S + strike","S × volatility","S − premium",0,"This is the simple approximation for USD/INR when rates and time use consistent units."],
+["If Indian interest rate is higher than US rate, theoretical USD/INR futures are generally at a:","Premium to spot","Discount to spot","Zero price","Fixed 1% price",0,"A higher domestic rate makes the numerator larger in the stated formula."],
+["An importer with a future USD payable may hedge by:","Buying USD/INR futures","Selling USD/INR futures","Buying INR only with no contract","Ignoring the exposure",0,"Buying USD/INR futures offsets some risk of USD becoming more expensive."]
+],
+[
+["A call option buyer has the right to:","Buy underlying at strike","Sell underlying at strike","Receive dividends always","Avoid paying premium",0,"A call gives the right to buy the underlying at the strike."],
+["A put option buyer has the right to:","Buy at strike","Sell at strike","Set the spot rate","Receive margin",1,"A put gives the right to sell the underlying at the strike."],
+["A call is ITM when:","Spot is above strike","Spot is below strike","Spot is always zero","Premium is zero",0,"A call has intrinsic value when spot exceeds strike."],
+["A put is ITM when:","Spot is above strike","Spot is below strike","Premium exceeds spot","Expiry is far away",1,"A put has intrinsic value when strike exceeds spot."],
+["Long call breakeven at expiry is:","Strike + premium","Strike − premium","Premium − strike","Spot + strike",0,"The underlying must rise above strike by the premium paid."],
+["Long put breakeven at expiry is:","Strike + premium","Strike − premium","Premium + spot","Strike × premium",1,"The underlying must fall below strike by the premium paid."],
+["Delta measures option sensitivity to:","Underlying price change","Time only","Interest rate only","Trading volume",0,"Delta estimates the option premium change for a small underlying price change."],
+["Theta is associated with:","Time decay","Volatility sensitivity","Delta sensitivity","Exchange margin",0,"Theta measures sensitivity to passage of time."],
+["An option buyer's maximum loss is generally:","Unlimited","Premium paid","Strike price","Underlying value",1,"The buyer can let the option expire; the premium is the maximum loss."],
+["A European option can generally be exercised:","Any day","Only on expiry","Only before expiry","Only when ATM",1,"European-style options are exercisable only at expiry, subject to contract terms."]
+],
+[
+["A bull call spread is created by:","Buy lower-strike call, sell higher-strike call","Sell lower-strike call, buy higher-strike call","Buy two puts","Sell two futures",0,"The lower-strike call is bought and the higher-strike call is sold, same expiry."],
+["A bull call spread is usually a:","Net credit strategy","Net debit strategy","Risk-free strategy","Purely bearish strategy",1,"The lower-strike call generally costs more, creating a net debit."],
+["Bull call spread maximum loss is:","Net debit paid","Strike difference","Unlimited","Net credit",0,"The net debit is the maximum loss if both calls expire worthless."],
+["A bull put spread involves:","Sell higher-strike put and buy lower-strike put","Buy higher-strike put and sell lower-strike put","Buy two calls","Sell two calls",0,"The higher-strike put is sold and lower-strike put bought, same expiry."],
+["Bull put spread maximum profit is:","Net credit received","Strike width","Unlimited","Premium of long put only",0,"The maximum profit is the initial net credit if both puts expire worthless."],
+["A long straddle consists of:","Buy call and put, same strike and expiry","Sell call and put","Buy two calls","Sell two puts",0,"A long straddle seeks a large move in either direction."],
+["A long strangle generally uses:","OTM call and OTM put at different strikes","Two ATM calls","Two futures","A call only",0,"The call and put have different out-of-the-money strikes and same expiry."],
+["A bear call spread is generally:","Sell lower-strike call, buy higher-strike call","Buy lower-strike call, sell higher-strike call","Buy two puts","Buy a call and future",0,"This credit spread benefits from a neutral-to-bearish outcome."],
+["Bull put spread breakeven is:","Higher strike − net credit","Lower strike + net debit","Higher strike + net credit","Lower strike − net credit",0,"At expiry, breakeven is the short put strike less the net credit received."],
+["The maximum loss on a bull put spread is:","Strike width − net credit","Net credit","Unlimited","Strike width + net credit",0,"The protective long put caps the downside; loss equals width less credit."]
+]
+];
+const nav=document.getElementById('nav'), content=document.getElementById('content');let current=0, answered=JSON.parse(localStorage.getItem('nismAnswered')||'{}'), attempts=+(localStorage.getItem('nismAttempts')||0);
+const labels=["Overview & dashboard",...chapters.map((c,i)=>`Chapter ${i+1}: ${c.title}`),"Formula sheet","Practice test","Full mock test"];
+function updateStats(){let total=Object.keys(answered).length,correct=Object.values(answered).filter(x=>x).length;document.getElementById('done').textContent=total+'/50';document.getElementById('score').textContent=total?Math.round(correct/total*100)+'%':'0%';document.getElementById('tests').textContent=attempts}
+function renderNav(){nav.innerHTML=labels.map((x,i)=>`<button class="${current===i?'active':''}" onclick="go(${i})">${x}</button>`).join('')}
+function go(i){current=i;renderNav();render()}
+function render(){updateStats();if(current===0){content.innerHTML=`<div class="eyebrow">Welcome to your revision hub</div><h2>Prepare smart. Practise consistently.</h2><p class="muted">Study the notes, attempt chapter MCQs, review explanations and track your progress. The question bank currently contains 50 practice questions (10 per chapter).</p><div class="grid2"><div class="topic"><b>Suggested routine</b><p>1. Revise one chapter's notes.</p><p>2. Attempt its 10 MCQs without looking at answers.</p><p>3. Review every explanation.</p><p>4. Revisit formulas and weak areas.</p></div><div class="topic"><b>Exam reminder</b><p>Use the latest official NISM workbook and current exchange contract specifications. This website is a supplementary learning aid, not an official NISM resource.</p></div></div><div class="actions"><button class="primary" onclick="go(1)">Start Chapter 1</button><button class="secondary" onclick="go(7)">Take full mock test</button></div>`}
+else if(current>=1&&current<=5){let c=chapters[current-1];content.innerHTML=`<div class="eyebrow">Chapter ${current} · Revision notes</div><h2>${c.title}</h2><p>${c.summary}</p>${c.topics.map((t,i)=>`<div class="topic"><b>${i+1}. ${t[0]}</b><p>${t[1]}</p></div>`).join('')}<h3>Important formulas / reminders</h3>${c.formula.map(f=>`<div class="formula">${f}</div>`).join('')}<div class="actions"><button class="primary" onclick="startQuiz(${current-1})">Practise Chapter ${current}</button><button class="secondary" onclick="go(${current+1})">Next section →</button></div>`}
+else if(current===6){content.innerHTML=`<div class="eyebrow">Quick revision</div><h2>Formula sheet</h2>${chapters.map((c,i)=>`<h3>Chapter ${i+1}: ${c.title}</h3>${c.formula.map(f=>`<div class="formula">${f}</div>`).join('')}`).join('')}<p class="muted">Keep units consistent when applying interest-rate parity. Use the exact convention and contract specifications stated in each exam question.</p>`}
+else if(current===7||current===8){let ids=current===7?chapters.map((_,i)=>i):[0,1,2,3,4];let count=current===7?10:25;let pool=ids.flatMap(i=>qs[i].map((q,j)=>({q,chapter:i,index:j})));if(current===8)pool=pool.sort(()=>Math.random()-.5).slice(0,count);else pool=pool.slice(0,count);quiz(pool,current===8?'Full mock test (25 questions)':'Practice test (10 mixed questions)')}
+}
+function startQuiz(ch){quiz(qs[ch].map((q,j)=>({q,chapter:ch,index:j})),`Chapter ${ch+1} practice test`)}
+function quiz(pool,title){content.innerHTML=`<div class="eyebrow">Practice mode</div><h2>${title}</h2><p class="muted">Choose one answer for each question, then submit to see your score and explanations.</p><form id="quizform">${pool.map((o,i)=>`<div class="question"><div class="qhead"><span>QUESTION ${i+1}</span><span>CHAPTER ${o.chapter+1}</span></div><b>${o.q[0]}</b><div class="options">${o.q.slice(1,5).map((a,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join('')}</div><div id="fb${i}"></div></div>`).join('')}<button class="primary" type="submit">Submit answers</button></form>`;document.getElementById('quizform').onsubmit=e=>{e.preventDefault();let score=0;pool.forEach((o,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`),ok=v&&+v.value===o.q[5];if(ok)score++;if(v){answered[`${o.chapter}-${o.index}`]=!!ok;}document.getElementById('fb'+i).innerHTML=`<div class="feedback ${ok?'correct':'wrong'}"><b>${ok?'Correct':'Review this answer'}</b> · Correct answer: ${String.fromCharCode(65+o.q[5])}. ${o.q[o.q[5]+1]}<br>${o.q[6]}</div>`});localStorage.setItem('nismAnswered',JSON.stringify(answered));attempts++;localStorage.setItem('nismAttempts',attempts);updateStats();let old=document.getElementById('result');if(old)old.remove();document.getElementById('quizform').insertAdjacentHTML('afterbegin',`<div id="result" class="topic"><b>Score: ${score}/${pool.length} (${Math.round(score/pool.length*100)}%)</b><p>${score/pool.length>=.7?'Good work. Review any incorrect answers.':'Keep practising. Read the explanations and retry the chapter.'}</p></div>`);window.scrollTo({top:0,behavior:'smooth'})}}
+renderNav();render();
+</script></body></html>
